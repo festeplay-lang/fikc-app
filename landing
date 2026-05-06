@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIKC APP - Sua Solução Completa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Header & Hero */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .btn {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin: 0 10px;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid white;
+        }
+        /* Social Proof */
+        .social-proof {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+        .social-proof h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .testimonial {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .stars {
+            color: #ffd700;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        /* Pain Points */
+        .pain-points {
+            padding: 80px 0;
+        }
+        .pain-points h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .pain-item {
+            text-align: center;
+            padding: 2rem;
+        }
+        .pain-item i {
+            font-size: 3rem;
+            color: #ff6b6b;
+            margin-bottom: 1rem;
+        }
+        /* Features */
+        .features {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+        .features h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .feature {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .feature img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+        /* Comparison Table */
+        .comparison {
+            padding: 80px 0;
+        }
+        .comparison h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+        th {
+            background: #667eea;
+            color: white;
+        }
+        .highlight {
+            background: #ff6b6b;
+            color: white;
+            font-weight: bold;
+        }
+        /* Pricing */
+        .pricing {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+        .pricing h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .price-card {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .price-card:hover {
+            transform: translateY(-10px);
+        }
+        .price-card.featured {
+            border: 3px solid #ff6b6b;
+        }
+        .price {
+            font-size: 3rem;
+            color: #ff6b6b;
+            margin: 1rem 0;
+        }
+        /* FAQ */
+        .faq {
+            padding: 80px 0;
+        }
+        .faq h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+        .faq-item {
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        .faq-question {
+            cursor: pointer;
+            padding: 1rem 0;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .faq-answer {
+            padding-bottom: 1rem;
+            display: none;
+        }
+        .faq-answer.active {
+            display: block;
+        }
+        /* CTA */
+        .cta {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">FIKC APP</div>
+            <ul class="nav-links">
+                <li><a href="#features">Recursos</a></li>
+                <li><a href="#pricing">Preços</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#cta">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Descubra o FIKC APP</h1>
+            <p>A solução revolucionária para gerenciar sua vida digital de forma simples e eficiente. Milhares de usuários já transformaram sua rotina!</p>
+            <a href="#cta" class="btn">Comece Agora</a>
+            <a href="#features" class="btn btn-secondary">Saiba Mais</a>
+        </div>
+    </section>
+
+    <section id="social-proof" class="social-proof">
+        <div class="container">
+            <h2>O que nossos usuários dizem</h2>
+            <div class="testimonials">
+                <div class="testimonial">
+                    <div class="stars">★★★★★</div>
+                    <p>"Mudou completamente minha produtividade!"</p>
+                    <strong>- João Silva</strong>
+                </div>
+                <div class="testimonial">
+                    <div class="stars">★★★★★</div>
+                    <p>"Fácil de usar e poderoso."</p>
+                    <strong>- Maria Oliveira</strong>
+                </div>
+                <div class="testimonial">
+                    <div class="stars">★★★★★</div>
+                    <p>"Melhor app que já usei!"</p>
+                    <strong>- Pedro Santos</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pain-points">
+        <div class="container">
+            <h2>Problemas que resolvemos</h2>
+            <div class="pain-grid">
+                <div class="pain-item">
+                    <div>🔒</div>
+                    <h3>Segurança Fraca</h3>
+                    <p>Suas senhas expostas e dados vulneráveis.</p>
+                </div>
+                <div class="pain-item">
+                    <div>⏰</div>
+                    <h3>Gestão de Tempo Ruim</h3>
+                    <p>Perdendo horas em tarefas repetitivas.</p>
+                </div>
+                <div class="pain-item">
+                    <div>📱</div>
+                    <h3>Apps Desorganizados</h3>
+                    <p>Múltiplos apps sem integração.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="container">
+            <h2>Recursos Principais</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <img src="https://via.placeholder.com/400x250/667eea/white?text=Dashboard" alt="Dashboard">
+                    <h3>Dashboard Intuitivo</h3>
+                    <p>Visão geral completa em um clique.</p>
+                </div>
+                <div class="feature">
+                    <img src="https://via.placeholder.com/400x250/764ba2/white?text=Seguran%C3%A7a" alt="Segurança">
+                    <h3>Segurança Avançada</h3>
+                    <p>Proteção total dos seus dados.</p>
+                </div>
+                <div class="feature">
+                    <img src="https://via.placeholder.com/400x250/ff6b6b/white?text=Integra%C3%A7%C3%A3o" alt="Integração">
+                    <h3>Integrações Fáceis</h3>
+                    <p>Conecte com todos os seus apps favoritos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="comparison">
+        <div class="container">
+            <h2>Por que escolher FIKC APP?</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Recurso</th>
+                        <th>FIKC APP</th>
+                        <th>Concorrente A</th>
+                        <th>Concorrente B</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Segurança Premium</td>
+                        <td class="highlight">Sim</td>
+                        <td>Não</td>
+                        <td>Parcial</td>
+                    </tr>
+                    <tr>
+                        <td>Integrações</td>
+                        <td class="highlight">+50</td>
+                        <td>10</td>
+                        <td>20</td>
+                    </tr>
+                    <tr>
+                        <td>Suporte 24/7</td>
+                        <td class="highlight">Sim</td>
+                        <td>Não</td>
+                        <td>Sim</td>
+                    </tr>
+                    <tr>
+                        <td>Preço Mensal</td>
+                        <td class="highlight">R$19</td>
+                        <td>R$29</td>
+                        <td>R$25</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <h2>Escolha seu Plano</h2>
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <h3>Básico</h3>
+                    <div class="price">R$19<span>/mês</span></div>
+                    <ul>
+                        <li>Recursos essenciais</li>
+                        <li>Suporte básico</li>
+                    </ul>
+                    <a href="#cta" class="btn">Assinar</a>
+                </div>
+                <div class="price-card featured">
+                    <h3>Pro</h3>
+                    <div class="price">R$49<span>/mês</span></div>
+                    <ul>
+                        <li>Todos os recursos</li>
+                        <li>Suporte prioritário</li>
+                        <li>Integrações ilimitadas</li>
+                    </ul>
+                    <a href="#cta" class="btn">Assinar Pro</a>
+                </div>
+                <div class="price-card">
+                    <h3>Enterprise</h3>
+                    <div class="price">R$99<span>/mês</span></div>
+                    <ul>
+                        <li>Personalizado</li>
+                        <li>Suporte dedicado</li>
+                    </ul>
+                    <a href="#cta" class="btn">Contato</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="faq">
+        <div class="container">
+            <h2>Perguntas Frequentes</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">O que é o FIKC APP? <span>+</span></div>
+                    <div class="faq-answer">É uma plataforma para gerenciar sua vida digital de forma segura e eficiente.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">É seguro? <span>+</span></div>
+                    <div class="faq-answer">Sim, usamos criptografia de ponta a ponta.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Posso cancelar a qualquer momento? <span>+</span></div>
+                    <div class="faq-answer">Claro, sem burocracia.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cta" class="cta">
+        <div class="container">
+            <h2>Pronto para começar?</h2>
+            <p>Junte-se a milhares de usuários satisfeitos hoje!</p>
+            <a href="#" class="btn">Baixar o App Agora</a>
+        </div>
+    </section>
+
+    <script>
+        // Simple FAQ toggle
+        document.querySelectorAll('.faq-question').forEach(item => {
+            item.addEventListener('click', () => {
+                const answer = item.nextElementSibling;
+                answer.classList.toggle('active');
+                item.querySelector('span').textContent = answer.classList.contains('active') ? '-' : '+';
+            });
+        });
+    </script>
+</body>
+</html>
